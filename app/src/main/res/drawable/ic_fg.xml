@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <!-- bulle de dialogue jaune citron -->
+    <path android:fillColor="#F5D33A" android:pathData="M34,32h40a8,8 0,0 1,8 8v22a8,8 0,0 1,-8 8h-22l-12,10v-10h-6a8,8 0,0 1,-8 -8v-22a8,8 0,0 1,8 -8z" />
+    <!-- lettres IT -->
+    <path android:fillColor="#0B4F9C" android:pathData="M44,40h6v22h-6z" />
+    <path android:fillColor="#0B4F9C" android:pathData="M55,40h18v5h-6v17h-6v-17h-6z" />
+</vector>

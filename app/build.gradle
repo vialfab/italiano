@@ -1,0 +1,30 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'fr.vial.italiano'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'fr.vial.italiano'
+        minSdk 26
+        targetSdk 34
+        versionCode 1
+        versionName '1.0'
+    }
+    signingConfigs {
+        fixe {
+            storeFile file('italiano.keystore')
+            storePassword 'italiano'
+            keyAlias 'italiano'
+            keyPassword 'italiano'
+        }
+    }
+    buildTypes {
+        debug { signingConfig signingConfigs.fixe }
+        release { minifyEnabled false; signingConfig signingConfigs.fixe }
+    }
+    lint { checkReleaseBuilds false; abortOnError false }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}

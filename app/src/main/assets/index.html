@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Italiano ogni giorno</title>
+<meta name="claude:search" content="Application d'entraînement à l'italien pour apprenants de niveau intermédiaire francophones. On s'exerce à la conjugaison (congiuntivo, condizionale, passato remoto, verbes irréguliers), aux prépositions articulées, aux faux amis français-italien et aux expressions idiomatiques sous forme de cartes. Les erreurs reviennent plus souvent, façon répétition espacée, avec suivi de la série de jours. Look bleu d'Amalfi et jaune citron.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1626);--ink:light-dark(#111a2b,#eef3fb);--mut:light-dark(#566176,#a9b5c8);--blue:#0b4f9c;--lemon:#f5d33a;--red:#e2462c;--card:light-dark(#f1f5fb,#13233a);--line:light-dark(#d6deea,#25395a);--ok:light-dark(#0b7a4b,#4fd49a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Inter,Roboto,Arial,sans-serif;font-weight:700;line-height:1.1;margin:0}
+button{font:inherit;cursor:pointer;border-radius:12px;min-height:44px;padding:10px 16px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.wrap{max-width:820px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--blue);color:#fff;padding:28px 0 0}
+header h1{font-size:clamp(36px,8vw,52px)}
+header p{margin:6px 0 18px;color:#d7e5f8}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding-bottom:20px}
+.stat{background:rgba(255,255,255,.1);border-radius:14px;padding:10px 12px}
+.stat b{display:block;font-size:28px;line-height:1.1;color:var(--lemon)}
+.stat span{font-size:13px;color:#d7e5f8}
+nav{display:flex;gap:6px;overflow-x:auto;padding-bottom:0}
+nav button{flex:none;border:0;border-radius:12px 12px 0 0;background:transparent;color:#fff;font-weight:600}
+nav button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+</style>
+<header>
+  <div class="wrap">
+    <h1>Italiano ogni giorno</h1>
+    <p>Ton entraînement quotidien, niveau intermédiaire. Ce que tu rates revient plus souvent.</p>
+    <div class="stats">
+      <div class="stat"><b id="sStreak">0</b><span>jours de suite</span></div>
+      <div class="stat"><b id="sToday">0</b><span>réponses aujourd'hui</span></div>
+      <div class="stat"><b id="sRate">–</b><span>réussite globale</span></div>
+    </div>
+    <nav id="tabs" role="tablist"></nav>
+  </div>
+</header>
+
+<style>
+main{padding:24px 0 48px}
+.card{background:var(--card);border-radius:20px;padding:22px;border-top:6px solid var(--lemon)}
+.tag{display:inline-block;font-size:13px;font-weight:600;background:var(--lemon);color:#1a1a1a;border-radius:8px;padding:2px 10px;margin-right:6px}
+.q{font-family:Inter,Roboto,Arial,sans-serif;font-weight:600;font-size:clamp(24px,5.5vw,34px);line-height:1.25;margin:14px 0 6px}
+.sub{color:var(--mut);margin:0 0 16px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+input{font:inherit;font-size:18px;width:100%;min-height:52px;padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.go{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opts button{text-align:start;font-weight:500}
+.opts .right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,var(--bg))}
+.opts .wrong{border-color:var(--red);background:color-mix(in srgb,var(--red) 15%,var(--bg))}
+.fb{margin-top:16px;padding:12px 14px;border-radius:12px;background:var(--bg);border-left:5px solid var(--ok)}
+.fb.bad{border-left-color:var(--red)}
+.fb.mid{border-left-color:var(--lemon)}
+.fb b{font-size:18px}
+.mast{margin-top:20px;font-size:14px;color:var(--mut)}
+.bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--red)}
+.flip{min-height:150px;display:grid;place-items:center;text-align:center}
+.prog h2{font-size:30px;margin-bottom:14px}
+.prog .line{margin:14px 0}
+.prog .line div:first-child{display:flex;justify-content:space-between;font-weight:600}
+.note{font-size:13px;color:var(--mut);margin-top:24px}
+@media(max-width:480px){.opts{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main><div class="wrap"><div id="stage"></div>
+<p class="note">Ta progression est enregistrée dans l'appli, sur ce téléphone. Le bouton « Écouter » utilise la voix italienne d'Android.</p>
+</div></main>
+
+<script>
+{
+
+const PREP=[
+["Il libro è ___ tavolo.","sul","nel,al,del","su + il"],
+["Vado ___ dentista domani mattina.","dal","al,dal,nel","chez quelqu'un : da + il"],
+["Abito ___ Roma da tre anni.","a","in,da,per","ville : a"],
+["L'estate scorsa siamo andati ___ Francia.","in","a,nella,alla","pays : in"],
+["Le chiavi sono ___ borsa.","nella","sulla,alla,della","in + la"],
+["Torno ___ ufficio alle sei.","dall'","all',nell',dell'","venir de : da + l'"],
+["Il treno per Milano parte ___ binario 3.","dal","al,sul,nel","partir de : da"],
+["Penso spesso ___ mio nonno.","a","di,per,da","pensare a"],
+["Questa è la macchina ___ professore.","del","dal,al,nel","di + il"],
+["Lavoro in questa ditta ___ 2020.","dal","nel,al,del","depuis : da"],
+["Ci vediamo ___ otto davanti al cinema.","alle","agli,dalle,nelle","heure : a + le"],
+["Ad agosto vado ___ montagna.","in","a,sulla,alla","andare in montagna"],
+["Ho bisogno ___ un consiglio.","di","a,da,per","avere bisogno di"],
+["Ho smesso ___ fumare due anni fa.","di","a,da,per","smettere di"],
+["Ho cominciato ___ studiare l'italiano.","a","di,da,per","cominciare a"],
+["Mio cugino abita ___ Stati Uniti.","negli","nei,agli,sugli","in + gli"],
+["Ho raccontato il viaggio ___ amici.","agli","ai,degli,dagli","a + gli (devant voyelle)"],
+["È appena tornato ___ spiaggia.","dalla","alla,nella,sulla","revenir de : da + la"],
+["Ti aspetto ___ bar sotto casa.","al","nel,dal,sul","a + il"],
+["Esco ___ casa alle sette.","di","da,a,dalla","uscire di casa"],
+["Il gatto dorme ___ divano.","sul","nel,al,dal","su + il"],
+["Ho comprato un regalo ___ mia sorella.","per","a,da,di","pour : per"],
+["Parto ___ Napoli stasera.","per","a,in,da","partire per (destination)"],
+["Siamo stati ___ Bianchi a cena.","dai","dei,ai,nei","chez : da + i"],
+["Questo vestito è fatto ___ mano.","a","di,da,con","fatto a mano"],
+["Vivo ___ Sicilia da quando sono nato.","in","a,nella,alla","grande île / région : in"],
+["Mi sono iscritto ___ corso di cucina.","al","nel,dal,del","iscriversi a"],
+["Ho finito ___ lavorare tardi.","di","a,da,per","finire di"]
+];
+
+const FAUX=[
+["burro","beurre","bureau,âne,brun"],["caldo","chaud","froid,bouillon,calme"],["salire","monter","salir,saler,sortir"],
+["fermare","arrêter","fermer,affirmer,former"],["tasca","poche","tasse,tâche,taxe"],["camera","chambre","caméra,camarade,cheminée"],
+["morbido","moelleux, doux","morbide,mourant,mordant"],["ricordare","se souvenir","raccorder,enregistrer,accorder"],
+["macchina","voiture","machine à laver,mâchoire,machin"],["cantina","cave","cantine,cantique,canton"],["gamba","jambe","crevette,gamme,gambade"],
+["gambero","crevette","jambon,homard,genou"],["subito","tout de suite","subi,subtil,bientôt"],["fattoria","ferme","facture,usine,fatigue"],
+["ditta","entreprise","dictée,dicton,dette"],["cocomero","pastèque","concombre,cacahuète,noix de coco"],["ufficio","bureau","office,officier,usine"],
+["squadra","équipe","escadron,équerre,carré"],["spegnere","éteindre","épingler,peigner,espérer"],["firmare","signer","fermer,affirmer,confirmer"],
+["confetti","dragées","confettis,confiture,confit"],["negozio","magasin","négociation,besoin,dossier"],["sale","sel","saleté,salle,salé"],
+["sporco","sale (malpropre)","sportif,sporadique,spore"],["lampone","framboise","lampion,lampe,citron"],["autista","chauffeur","autiste,auteur,auto-stoppeur"],
+["affittare","louer","afficher,affiner,affûter"],["mancia","pourboire","manche,mangue,manque"],["fiera","foire, salon","fierté,fière,fièvre"],
+["guardare","regarder","garder,garer,gaver"],["salato","salé","salade,salaire,salaud"],["scopa","balai","écope,coupe,scooter"],
+["scarpa","chaussure","écharpe,carpe,écarlate"],["annegare","se noyer","annuler,nier,neiger"],["ammazzare","tuer","amasser,ramasser,masser"],
+["caro","cher","carré,carreau,car"],["largo","large","long,largué,léger"],["pavimento","sol, carrelage","pavé,trottoir,pavillon"],
+["parenti","proches, la famille","parents (père et mère),partenaires,parrains"]
+];
+
+const ESPR=[
+["In bocca al lupo!","Bonne chance ! (on répond : « Crepi ! »)"],["Costare un occhio della testa","Coûter les yeux de la tête"],
+["Avere le mani bucate","Être très dépensier, un panier percé"],["Non vedo l'ora","J'ai hâte"],["Essere al verde","Être fauché"],
+["Acqua in bocca!","Motus et bouche cousue !"],["Fare due passi","Faire un petit tour à pied"],["Avere un diavolo per capello","Être furieux"],
+["Prendere un granchio","Se tromper lourdement"],["Essere in gamba","Être doué, capable, débrouillard"],["Fare una figuraccia","Se ridiculiser, faire mauvaise impression"],
+["Rompere le scatole","Casser les pieds"],["Non c'è due senza tre","Jamais deux sans trois"],["Avere la testa fra le nuvole","Être dans la lune"],
+["Piove a catinelle","Il pleut des cordes"],["Ogni morte di papa","Tous les 36 du mois, très rarement"],["Fare il ponte","Faire le pont"],
+["Magari!","Si seulement ! / Ce serait bien !"],["Mi raccomando!","Je compte sur toi, fais bien attention !"],["Figurati!","Je t'en prie, pas de quoi !"],
+["Ci mancherebbe!","Il ne manquerait plus que ça, c'est bien normal !"],["Avere fegato","Avoir du cran"],["Cadere dalle nuvole","Tomber des nues"],
+["Stare con le mani in mano","Rester les bras croisés"],["Come il cacio sui maccheroni","Tomber à pic"],["Avere un chiodo fisso","Avoir une idée fixe"],
+["Fare orecchie da mercante","Faire la sourde oreille"],["Andare a gonfie vele","Marcher à merveille, avoir le vent en poupe"],
+["Chi dorme non piglia pesci","On n'a rien sans effort (l'avenir appartient à ceux qui se lèvent tôt)"],["Meglio tardi che mai","Mieux vaut tard que jamais"],
+["Tirare le cuoia","Casser sa pipe"],["Essere ubriaco fradicio","Être ivre mort"],["Fare la scarpetta","Saucer son assiette avec du pain"],
+["Avere la luna storta","Être de mauvais poil"],["Gettare la spugna","Jeter l'éponge"],["Non avere peli sulla lingua","Ne pas mâcher ses mots"]
+];
+
+const VOC=[
+["Maison","l'évier=il lavandino;le robinet=il rubinetto;l'étagère=lo scaffale;l'oreiller=il cuscino;la couverture=la coperta;le volet=la persiana;le grenier=la soffitta;la poubelle=la pattumiera;la prise électrique=la presa;l'ampoule=la lampadina;le tiroir=il cassetto;la serrure=la serratura"],
+["Cuisine","la poêle=la padella;la casserole=la pentola;la cuillère=il cucchiaio;la fourchette=la forchetta;le couteau=il coltello;le four=il forno;l'ail=l'aglio;l'oignon=la cipolla;le poivron=il peperone;la courgette=la zucchina;les épinards=gli spinaci;le vinaigre=l'aceto"],
+["Travail","la réunion=la riunione;le salaire=lo stipendio;les congés=le ferie;le collègue=il collega;le patron=il capo;embaucher=assumere;licencier=licenziare;démissionner=dimettersi;l'entretien d'embauche=il colloquio;le contrat=il contratto;la retraite=la pensione;la date limite=la scadenza"],
+["Voyage","le billet=il biglietto;le quai=il binario;la valise=la valigia;l'aller-retour=andata e ritorno;le retard=il ritardo;la correspondance=la coincidenza;le péage=il pedaggio;l'essence=la benzina;la location de voiture=il noleggio auto;la douane=la dogana;réserver=prenotare;l'horaire=l'orario"],
+["En ville","le trottoir=il marciapiede;le carrefour=l'incrocio;le feu rouge=il semaforo;la mairie=il municipio;le quartier=il quartiere;la boulangerie=il panificio;la pharmacie=la farmacia;le bureau de tabac=la tabaccheria;l'embouteillage=l'ingorgo;le parking=il parcheggio;la place=la piazza;l'arrêt de bus=la fermata"],
+["Le corps","le genou=il ginocchio;l'épaule=la spalla;la cheville=la caviglia;le coude=il gomito;le dos=la schiena;le poignet=il polso;le cou=il collo;la joue=la guancia;le sourcil=il sopracciglio;l'ongle=l'unghia"],
+["Verbes du quotidien","se réveiller=svegliarsi;se dépêcher=sbrigarsi;ranger=mettere in ordine;nettoyer=pulire;repasser=stirare;emprunter=prendere in prestito;rendre=restituire;oublier=dimenticare;essayer=provare;se tromper=sbagliare;s'habituer=abituarsi;se plaindre=lamentarsi"],
+["Adjectifs","fatigué=stanco;bruyant=rumoroso;mûr=maturo;vide=vuoto;plein=pieno;lourd=pesante;léger=leggero;étroit=stretto;mouillé=bagnato;gratuit=gratuito;paresseux=pigro;têtu=testardo"],
+["Météo","le brouillard=la nebbia;l'orage=il temporale;la grêle=la grandine;l'éclair=il lampo;le tonnerre=il tuono;nuageux=nuvoloso;la chaleur étouffante=l'afa;la neige=la neve;le verglas=il ghiaccio;l'arc-en-ciel=l'arcobaleno"]
+].flatMap(([th,s])=>s.split(";").map(p=>{const [fr,it]=p.split("=");return [th,fr,it]}));
+const MODS=[["voc","Vocabolario",VOC.length],["prep","Preposizioni",PREP.length],["faux","Faux amis",FAUX.length],["espr","Espressioni",ESPR.length],["prog","Progressi",0]];
+const KEY="italiano-app-v1";
+let S={box:{},days:{},ok:0,tot:0};
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const $=id=>document.getElementById(id);
+let cur="voc",last={};
+
+function pick(mod,n){
+  let w=[],t=0;
+  for(let i=0;i<n;i++){const b=S.box[mod+i]||0;const x=(i===last[mod]?0:1)/((b+1)**2);w.push(x);t+=x}
+  let r=Math.random()*t;for(let i=0;i<n;i++){r-=w[i];if(r<=0){last[mod]=i;return i}}
+  return 0;
+}
+function grade(mod,i,ok){
+  const k=mod+i;S.box[k]=ok?Math.min(5,(S.box[k]||0)+1):0;
+  S.tot++;if(ok)S.ok++;const d=today();S.days[d]=(S.days[d]||0)+1;save();stats();
+}
+function mastery(mod,n){let s=0;for(let i=0;i<n;i++)s+=(S.box[mod+i]||0);return n?Math.round(s/(n*5)*100):0}
+function streak(){let n=0;const d=new Date();if(!S.days[today()])d.setDate(d.getDate()-1);
+  for(;;){const k=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");if(S.days[k]){n++;d.setDate(d.getDate()-1)}else break}return n}
+function stats(){$("sStreak").textContent=streak();$("sToday").textContent=S.days[today()]||0;$("sRate").textContent=S.tot?Math.round(S.ok/S.tot*100)+" %":"–"}
+const NATIVE=typeof window.AndroidTTS!=="undefined";
+const TTS=NATIVE||(()=>{try{return "speechSynthesis" in window&&typeof SpeechSynthesisUtterance==="function"}catch(e){return false}})();
+function msg(t){const f=$("fb")||$("stage");let m=$("ttsmsg");if(!m){m=document.createElement("div");m.id="ttsmsg";m.className="fb mid";f.appendChild(m)}m.textContent=t}
+function speak(t){
+  if(NATIVE){let r="";try{r=window.AndroidTTS.speak(t)}catch(e){r="err"}
+    if(r==="nolang"){msg("La voix italienne n'est pas installée : l'écran d'installation des voix va s'ouvrir, choisis « Italiano (Italia) ».");try{window.AndroidTTS.install()}catch(e){}}
+    else if(r==="notready")msg("La voix démarre, réessaie dans une seconde.");
+    else if(r!=="ok")msg("La lecture a échoué.");
+    return}
+  try{const u=new SpeechSynthesisUtterance(t);u.lang="it-IT";u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){msg("La lecture a échoué.")}}
+const strip=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"");
+const norm=s=>s.toLowerCase().replace(/[’`]/g,"'").replace(/\s+/g," ").trim().replace(/^che /,"").replace(/^(io|tu|lui|lei|noi|voi|loro|egli) /,"");
+const mbar=(mod,n)=>`<div class="mast">Maîtrise de ce module : ${mastery(mod,n)} %<div class="bar"><i style="width:${mastery(mod,n)}%"></i></div></div>`;
+const listen=t=>TTS?`<button type="button" data-say="${esc(t)}">Écouter</button>`:"";
+
+function tabs(){$("tabs").innerHTML=MODS.map(m=>`<button role="tab" data-tab="${m[0]}" aria-selected="${m[0]===cur}">${m[1]}</button>`).join("")}
+
+function mcq(mod,data,build){
+  const i=pick(mod,data.length),it=data[i],{q,sub,right,wrong,after,say}=build(it);
+  const opts=shuffle([right,...wrong.split(",")]);
+  $("stage").innerHTML=`<div class="card"><span class="tag">${MODS.find(m=>m[0]===mod)[1]}</span><div class="q">${q}</div><p class="sub">${sub}</p>
+  <div class="opts">${opts.map(o=>`<button type="button" data-o="${esc(o)}">${esc(o)}</button>`).join("")}</div><div id="fb"></div>${mbar(mod,data.length)}</div>`;
+  document.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{
+    if($("fb").innerHTML)return;const ok=b.dataset.o===right;grade(mod,i,ok);
+    document.querySelectorAll("[data-o]").forEach(x=>{if(x.dataset.o===right)x.classList.add("right");else if(x===b)x.classList.add("wrong")});
+    $("fb").innerHTML=`<div class="fb ${ok?"":"bad"}"><b>${ok?"Bravo !":"Eh no…"}</b><br>${after}<div class="row" style="margin-top:8px">${listen(say)}<button class="go" type="button" id="nx">Suivant</button></div></div>`;
+    $("nx").onclick=render;});
+}
+
+function espr(){
+  const i=pick("espr",ESPR.length),[it,fr]=ESPR[i];
+  $("stage").innerHTML=`<div class="card"><span class="tag">Espressioni</span><div class="flip"><div><div class="q">${esc(it)}</div><p class="sub" id="back">Que veut dire cette expression ?</p></div></div>
+  <div class="row" id="act">${listen(it)}<button class="go" type="button" id="show">Voir la réponse</button></div>${mbar("espr",ESPR.length)}</div>`;
+  $("show").onclick=()=>{$("back").innerHTML=`<b style="color:var(--ink);font-size:20px">${esc(fr)}</b>`;
+    $("act").innerHTML=`${listen(it)}<button type="button" id="no">À revoir</button><button class="go" type="button" id="yes">Je savais</button>`;
+    $("yes").onclick=()=>{grade("espr",i,true);espr()};$("no").onclick=()=>{grade("espr",i,false);espr()};};
+}
+
+function prog(){
+  const rows=MODS.filter(m=>m[2]).map(m=>`<div class="line"><div><span>${m[1]}</span><span>${mastery(m[0],m[2])} %</span></div><div class="bar"><i style="width:${mastery(m[0],m[2])}%"></i></div></div>`).join("");
+  const days=[];const d=new Date();for(let k=13;k>=0;k--){const x=new Date(d);x.setDate(d.getDate()-k);const key=x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0");days.push([x.getDate(),S.days[key]||0])}
+  const mx=Math.max(1,...days.map(x=>x[1]));
+  $("stage").innerHTML=`<div class="card prog"><h2>Tes progrès</h2>${rows}
+  <p class="sub" style="margin-top:22px">Réponses des 14 derniers jours</p>
+  <div style="display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px;align-items:end;height:110px">${days.map(([n,c])=>`<div style="display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center;font-size:11px;color:var(--mut)"><div style="background:${c?"var(--blue)":"var(--line)"};height:${Math.max(4,c/mx*80)}px;border-radius:4px"></div>${n}</div>`).join("")}</div>
+  <p class="sub" style="margin-top:18px">${S.tot} réponses au total, dont ${S.ok} justes.</p>
+  <button type="button" id="reset">Remettre à zéro</button><div id="conf"></div></div>`;
+  $("reset").onclick=()=>{$("conf").innerHTML=`<div class="fb bad">Effacer toute ta progression ?<div class="row" style="margin-top:8px"><button type="button" id="rn">Annuler</button><button class="go" type="button" id="ry">Oui, effacer</button></div></div>`;
+    $("rn").onclick=()=>$("conf").innerHTML="";$("ry").onclick=()=>{S={box:{},days:{},ok:0,tot:0};save();stats();prog()};};
+}
+
+function render(){
+  if(cur==="voc")mcq("voc",VOC,([th,fr,it])=>({q:esc(fr),sub:`${esc(th)} · Comment dit-on en italien ?`,right:it,wrong:shuffle(VOC.filter(x=>x[0]===th&&x[2]!==it)).slice(0,3).map(x=>x[2]).join(","),after:`<b>${esc(fr)}</b> = ${esc(it)}`,say:it}));
+  else if(cur==="prep")mcq("prep",PREP,([s,r,w,n])=>({q:esc(s),sub:"Choisis la bonne préposition.",right:r,wrong:w,after:esc(s.replace("___",r))+` <span class="sub">— ${esc(n)}</span>`,say:s.replace("___",r)}));
+  else if(cur==="faux")mcq("faux",FAUX,([it,r,w])=>({q:esc(it),sub:"Que veut dire ce mot italien ?",right:r,wrong:w,after:`<b>${esc(it)}</b> = ${esc(r)}`,say:it}));
+  else if(cur==="espr")espr();
+  else prog();
+}
+
+$("tabs").addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(!b)return;cur=b.dataset.tab;tabs();render()});
+$("stage").addEventListener("click",e=>{const s=e.target.closest("[data-say]");if(s)speak(s.dataset.say);
+  const c=e.target.closest("[data-ch]");if(c){const inp=$("ans");if(inp){const p=inp.selectionStart??inp.value.length;inp.value=inp.value.slice(0,p)+c.dataset.ch+inp.value.slice(inp.selectionEnd??p);inp.focus();inp.setSelectionRange(p+1,p+1)}}});
+tabs();stats();render();
+}
+</script>
+</body>
+</html>
